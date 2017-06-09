@@ -10,7 +10,7 @@
 The data that will be used in the spark demo: 
  * Data includes a years worth of weather data
  * Data was acquired from [Finnish Meteorological Institute (FMI)](https://en.ilmatieteenlaitos.fi/open-data)
- * The data was first acquired in XML format, then parsed and reformatted to .json with [this script](https://github.com/Nick-Korn/Data-Analysis/blob/master/scripts/xml_parsing.py)
+ * The data was first acquired in XML format, then parsed and reformatted to .json with [this script](https://github.com/MystiCons/Data-Analysis/blob/master/scripts/xml_parsing.py)
  * Explanation to data terms thanks to a [blog post]( http://ropengov.github.io/general/2014/12/30/fmi-stations ) by Joona Lehtomäki
  * Five types of data was found useful and their units:
    * rrday = amount of precipitation per day (mm)
@@ -32,7 +32,7 @@ What things could be analyzed:
 
 # Demo implementation process
 
-The following [code](https://github.com/Nick-Korn/Data-Analysis/blob/master/spark_demo/sparkDemo.py) was used to analyze data. Zeppelin was used to visualize data.
+The following [code](https://github.com/MystiCons/Data-Analysis/blob/master/spark_demo/sparkDemo.py) was used to analyze data. Zeppelin was used to visualize data.
 
 The following graphs were acquired from the data with SQL-queries in Zeppelin
 
