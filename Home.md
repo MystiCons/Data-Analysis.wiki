@@ -13,7 +13,7 @@ The content will mostly consist of:
 ## Projects
 
 * Spark demo:
-  * [Planning](https://github.com/Nick-Korn/Data-Analysis/wiki/Spark-demo-(planning))
+  * [Documentation](https://github.com/MystiCons/Data-Analysis/wiki/Spark-demo)
 
 ### Links: 
 * [WIMMA Lab](https://wimmalab.github.io/)
