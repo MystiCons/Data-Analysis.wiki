@@ -31,7 +31,7 @@ First we configured the **/ect/hosts file** on every node with the IP address of
 
 We used key based ssh login so that the nodes can communicate with each other without password. On master server we used `ssh-keygen -t rsa ` to create ssh key. Then copied it to other nodes with command `ssh-copy-id -i ~/.ssh/id_rsa.pub [computer_name_here]`
 
-To get this work we had to make a change on **/etc/ssh/sshd.config** file and `permitrootlogin yes ``
+To get this work we had to make a change on **/etc/ssh/sshd.config** file and `permitrootlogin yes`
 
 To configure Hadoop server we made the following configurations on Hadoop configurationg files. 
 **core-site.xml**
