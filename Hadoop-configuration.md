@@ -37,6 +37,14 @@ To configure Hadoop server we made the following configurations on Hadoop config
 * **[core-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/core-site.xml)**. Use the masters hostname on the propery called fs.defaultFS. 
 * **[hdfs-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hdfs-site.xml)**. Add the correct path to the location of name- and datanode. 
 * **[mapred-site.xml configurations](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/mapred-site.xml)** 
-* **[hadoop-env.sh](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hadoop-env.sh)**. Configure the correct location of JAVA_HOME and HADOOP_CONF_DIR.
+* **[hadoop-env.sh](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hadoop-env.sh)**.  Set the JAVA_HOME and HADOOP_CONF_DIR as per your system configuration.
+
+### Hadoop on Slave Servers
+We used secury copy to export hadoop files to slave-nodes. Go to your hadoop installation location and copy the files to first slave by `scp -r hadoop slave1aleksi:/opt/hadoop` command and to the second slave by `scp -r hadoop hadoop-slave2niko:/opt/hadoop`.
+### Hadoop master configurations
+* create a file called **[masters](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/masters)** and add the masters hostname.
+* create a file called **[slaves](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/slaves)** and add the slaves hostnames.
+
+
 
 
