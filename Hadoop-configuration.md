@@ -4,8 +4,13 @@
 	
 
 ## About the setup
-* This hadoop cluster environment has three nodes; 1 master and 2 slaves.
 * All nodes are running on ubuntu 16.04 LTS
+* This hadoop cluster environment has three nodes; 1 master and 2 slaves.
+```
+192.168.51.179 master1julius
+192.168.51.176 slave1aleksi
+192.168.51.133 slave2niko
+```
 ## Required software
 * Hadoop
 * SSH
@@ -38,6 +43,7 @@ To configure Hadoop server we made the following configurations on Hadoop config
 * **[hdfs-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hdfs-site.xml)**. Add the correct path to the location of name- and datanode. 
 * **[mapred-site.xml configurations](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/mapred-site.xml)** 
 * **[hadoop-env.sh](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hadoop-env.sh)**.  Set the JAVA_HOME and HADOOP_CONF_DIR as per your system configuration.
+* **[yarn-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/yarn-site.xml)**
 
 ### Hadoop on Slave Servers
 We used secure copy to export hadoop files to slave-nodes. Go to your hadoop installation location and copy the files to first slave by `scp -r hadoop slave1aleksi:/opt/hadoop` command and to the second slave by `scp -r hadoop hadoop-slave2niko:/opt/hadoop`.
@@ -73,7 +79,14 @@ You can access the web ui's by entering [ip_address:port] to your browser.
 
 * Hadoop cluster web ui port is by default 8080. 
 
-![](http://i.imgur.com/foMkOIP.png)
+![Hadoop cluster](http://i.imgur.com/foMkOIP.png)
+
+## Accessing HDFS
+You can copy your files from your local computer to dfs by `hdfs./bin/hadoop fs -copyFromLocal [/local_file_path] [/dfs_directory]`
+
+![](http://i.imgur.com/xXampq9.png)
+
+ 
 
 
 
