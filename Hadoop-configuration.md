@@ -34,5 +34,9 @@ We used key based ssh login so that the nodes can communicate with each other wi
 To get this work we had to make a change on **/etc/ssh/sshd.config** file and `permitrootlogin yes`
 
 To configure Hadoop server we made the following configurations on Hadoop configurationg files. 
-**[core-site.xml]( Data-Analysis/hadoop/core-site.xml )**
+* **[core-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/core-site.xml)**. Use the masters hostname on the propery called fs.defaultFS. 
+* **[hdfs-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hdfs-site.xml)**. Add the correct path to the location of name- and datanode. 
+* **[mapred-site.xml configurations](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/mapred-site.xml)** 
+* **[hadoop-env.sh](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hadoop-env.sh)**. Configure the correct location of JAVA_HOME and HADOOP_CONF_DIR.
+
 
