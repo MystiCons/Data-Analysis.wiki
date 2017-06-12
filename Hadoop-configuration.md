@@ -58,14 +58,14 @@ We used secure copy to export hadoop files to slave-nodes. Go to your hadoop ins
 
 The command `jps` lists out all the hadoop daemons that are running. If everything is working correctly, one should be able to see the following daemons on master server.
 
-![](list out the hadoop daemons that are running.)
+![](http://i.imgur.com/XTdrOQo.png)
 
 NodeManager and DataNode daemons should also be running on Hadoop slaves. If not, you're having a problem and should take a look at the possible causes below.
 
 
 
 ## Problems 
- It took us a while to get everything working properly. 
+Yes, it's never this simple. It took us a while to get everything working properly. 
 * The first problem  we faced, was that node managers weren't starting on slave nodes. It turned out the port node manager tried to use was already taken.
 * When datanodes weren't starting, we removed the files in hdfs with the command `/opt/hadoop/hadoop/hadoopinfra/hdfs/datanode$ rm -r current/` and `/opt/hadoop/hadoop/hadoopinfra/hdfs/namenode$ rm -r current/`. 
 * When the yarn web ui didn't show active slavenodes, we configured the following **[yarn-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/yarn-site.xml)** file.
