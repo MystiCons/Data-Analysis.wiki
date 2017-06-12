@@ -92,7 +92,7 @@ HDFS web interface's port is by default 50700, so in our case the web address wo
 ![Hadoop cluster](http://i.imgur.com/foMkOIP.png)
 
 ## Accessing HDFS
-With our implementation, we could access the data from database from hdfs://master1julius:8020/(directory_here)
+With our implementation, we could access the data from database from hdfs://master1julius:8020/(directory_here).
 You can copy your files from your local computer to dfs by `hdfs./bin/hadoop fs -copyFromLocal /(local_file_path) /(dfs_directory)`
 
 
