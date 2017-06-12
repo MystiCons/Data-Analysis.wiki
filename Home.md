@@ -2,10 +2,10 @@ _WIP_
 # Welcome to the Data-Analysis wiki!
 
 ## About
-This wiki will include content regarding my position as a junior statistician at WIMMA Lab.
+This wiki will include content regarding Data-Analysis research in Wimma Lab
 
 The content will mostly consist of: 
-* Documentation for my work
+* Work documentation
 * Demos
 * Plans for said demos
 * Step-by-step instructions to demos
