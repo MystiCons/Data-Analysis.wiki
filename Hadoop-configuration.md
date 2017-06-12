@@ -34,5 +34,5 @@ We used key based ssh login so that the nodes can communicate with each other wi
 To get this work we had to make a change on **/etc/ssh/sshd.config** file and `permitrootlogin yes`
 
 To configure Hadoop server we made the following configurations on Hadoop configurationg files. 
-**core-site.xml**
+**[core-site.xml]( Data-Analysis/hadoop/core-site.xml )**
 
