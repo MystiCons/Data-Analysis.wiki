@@ -1,6 +1,6 @@
 # The purpose of this page
 * A documentation for configuring a hadoop cluster
-* This "guide" doesn't take a stand on whats best way to implement a hadoop cluster, this only a documentation on how we got it to work on our systems.
+* This "guide" doesn't take a stand on whats best way to implement a hadoop cluster, this is only a documentation on how we got it to work on our systems.
 	
 
 ## About the setup
@@ -22,7 +22,7 @@ To install SSH on Ubuntu use command `apt-get install ssh`.
 To view the status of ssh, use `service ssh status`
 
 ## Creating Hadoop cluster
-In this implementation of Hadood cluster we used the latest Hadoop version Hadoop 2.7.3.
+In this implementation of Hadood cluster we used the latest stable Hadoop version Hadoop 2.7.3. Download Hadoop **[here](http://hadoop.apache.org/releases.html)**.
 To make the implementation of cluster easier, we created a user called Hadoop for every node, and installed the hadoop software to the same location on computers. 
 
 First we configured the **/ect/hosts file** on every node with the IP address of each system followed by their hostn names.
@@ -40,10 +40,43 @@ To configure Hadoop server we made the following configurations on Hadoop config
 * **[hadoop-env.sh](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/hadoop-env.sh)**.  Set the JAVA_HOME and HADOOP_CONF_DIR as per your system configuration.
 
 ### Hadoop on Slave Servers
-We used secury copy to export hadoop files to slave-nodes. Go to your hadoop installation location and copy the files to first slave by `scp -r hadoop slave1aleksi:/opt/hadoop` command and to the second slave by `scp -r hadoop hadoop-slave2niko:/opt/hadoop`.
+We used secure copy to export hadoop files to slave-nodes. Go to your hadoop installation location and copy the files to first slave by `scp -r hadoop slave1aleksi:/opt/hadoop` command and to the second slave by `scp -r hadoop hadoop-slave2niko:/opt/hadoop`.
 ### Hadoop master configurations
 * create a file called **[masters](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/masters)** and add the masters hostname.
 * create a file called **[slaves](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/slaves)** and add the slaves hostnames.
+
+## Start services
+* First go to your hadoop location and format the name node with the command `bin/hadoop namenode –format`
+* Start all services with `./bin/start-all.sh` command. To stop services use `./bin/stop-all.sh`.
+* However it is advisable to use `start-dfs.sh`, `stop-dfs.sh` and `start-yarn.sh`, `stop-yarn.sh` commands over `start-all.sh`. These commands start/stop HDFS and YARN daemons separately.
+
+## Problems 
+It took us a while to get everything working properly. 
+* The first problem  we faced, was that node managers weren't starting on slave nodes. It turned out the port node manager tried to use was already taken.
+* When datanodes weren't starting, we removed the files in hdfs with the command `/opt/hadoop/hadoop/hadoopinfra/hdfs/datanode$ rm -r current/` and `/opt/hadoop/hadoop/hadoopinfra/hdfs/namenode$ rm -r current/`. 
+* When the yarn web ui didn't show active slavenodes, we configured the following **[yarn-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/yarn-site.xml)** file.
+* When slavenodes showed up as unhealthy nodes in the the hadoop cluster web ui, we added following lines to the slaves **yarn-site.xml**
+```
+<property>
+  <name>yarn.nodemanager.disk-health-checker.max-disk-utilization-per-dis$
+  <value>98.5</value>
+</property>
+```
+
+
+* If you're facing permission denied errors, make sure the user has rights to the all needed directories. 
+## Accessing Web user interfaces 
+You can access the web ui's by entering [ip_address:port] to your browser.
+* HDFS web interface's port is by default 50700, so in our case the web address would be 192.168.51.179:50700.
+
+![HDFS web ui](http://i.imgur.com/N2PnCey.png)
+
+* Hadoop cluster web ui port is by default 8080. 
+
+![](http://i.imgur.com/foMkOIP.png)
+
+
+
 
 
 
