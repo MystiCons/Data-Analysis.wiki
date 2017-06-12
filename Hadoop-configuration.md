@@ -1,6 +1,6 @@
 # The purpose of this page
-* A documentation for configuring a hadoop cluster
-* This "guide" doesn't take a stand on whats best way to implement a hadoop cluster, this is only a documentation on how we got it to work on our systems.
+* A documentation of configuring our hadoop cluster
+* This "guide" doesn't take a stand on whats best way to implement a hadoop cluster, this is just a documentation on how we got it to work on our systems.
 	
 
 ## About the setup
@@ -17,7 +17,7 @@
 * Java
 ## Prerequisites
 ### Installing java
-To install Java on Ubuntu use the command 
+We installed Java on Ubuntu with command 
 ``sudo apt-get install default-jre``.
 To verify your java installation use ``java -version``
 
@@ -46,7 +46,7 @@ To configure Hadoop server we made the following configurations on Hadoop config
 * **[yarn-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/yarn-site.xml)**
 
 ### Hadoop on Slave Servers
-We used secure copy to export hadoop files to slave-nodes. Go to your hadoop installation location and copy the files to first slave by `scp -r hadoop slave1aleksi:/opt/hadoop` command and to the second slave by `scp -r hadoop hadoop-slave2niko:/opt/hadoop`.
+We used secure copy to export hadoop files to slave-nodes. Go to your hadoop installation location and copy the files to first slave for example by `scp -r hadoop slave1aleksi:/opt/hadoop` command and to the second slave by `scp -r hadoop hadoop-slave2niko:/opt/hadoop`. 
 ### Hadoop master configurations
 * create a file called **[masters](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/masters)** and add the masters hostname.
 * create a file called **[slaves](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/slaves)** and add the slaves hostnames.
@@ -56,12 +56,20 @@ We used secure copy to export hadoop files to slave-nodes. Go to your hadoop ins
 * Start all services with `./bin/start-all.sh` command. To stop services use `./bin/stop-all.sh`.
 * However it is advisable to use `start-dfs.sh`, `stop-dfs.sh` and `start-yarn.sh`, `stop-yarn.sh` commands over `start-all.sh`. These commands start/stop HDFS and YARN daemons separately.
 
+The command `jps` lists out all the hadoop daemons that are running. If everything is working correctly, one should be able to see the following daemons on master server.
+
+![](list out the hadoop daemons that are running.)
+
+NodeManager and DataNode daemons should also be running on Hadoop slaves. If not, you're having a problem and should take a look at the possible causes below.
+
+
+
 ## Problems 
-It took us a while to get everything working properly. 
+ It took us a while to get everything working properly. 
 * The first problem  we faced, was that node managers weren't starting on slave nodes. It turned out the port node manager tried to use was already taken.
 * When datanodes weren't starting, we removed the files in hdfs with the command `/opt/hadoop/hadoop/hadoopinfra/hdfs/datanode$ rm -r current/` and `/opt/hadoop/hadoop/hadoopinfra/hdfs/namenode$ rm -r current/`. 
 * When the yarn web ui didn't show active slavenodes, we configured the following **[yarn-site.xml](https://github.com/MystiCons/Data-Analysis/blob/master/hadoop/yarn-site.xml)** file.
-* When slavenodes showed up as unhealthy nodes in the the hadoop cluster web ui, we added following lines to the slaves **yarn-site.xml**
+* When slavenodes showed up as unhealthy nodes in the the hadoop cluster web ui, we added following lines to the slaves' **yarn-site.xml**
 ```
 <property>
   <name>yarn.nodemanager.disk-health-checker.max-disk-utilization-per-dis$
@@ -73,16 +81,20 @@ It took us a while to get everything working properly.
 * If you're facing permission denied errors, make sure the user has rights to the all needed directories. 
 ## Accessing Web user interfaces 
 You can access the web ui's by entering [ip_address:port] to your browser.
-* HDFS web interface's port is by default 50700, so in our case the web address would be 192.168.51.179:50700.
+HDFS web interface's port is by default 50700, so in our case the web address would be 192.168.51.179:50700.
+
 
 ![HDFS web ui](http://i.imgur.com/N2PnCey.png)
 
-* Hadoop cluster web ui port is by default 8080. 
+
+ Hadoop cluster web ui port is by default 8080. 
 
 ![Hadoop cluster](http://i.imgur.com/foMkOIP.png)
 
 ## Accessing HDFS
-You can copy your files from your local computer to dfs by `hdfs./bin/hadoop fs -copyFromLocal [/local_file_path] [/dfs_directory]`
+With our implementation, we could access the data from database from hdfs://master1julius:8020/(directory_here)
+You can copy your files from your local computer to dfs by `hdfs./bin/hadoop fs -copyFromLocal /(local_file_path) /(dfs_directory)`
+
 
 ![](http://i.imgur.com/xXampq9.png)
 
