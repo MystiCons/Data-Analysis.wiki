@@ -14,6 +14,8 @@ The content will mostly consist of:
 
 * Spark demo:
   * [Documentation](https://github.com/MystiCons/Data-Analysis/wiki/Spark-demo)
+* Hadoop documentation:
+  * [Hadoop configuration](https://github.com/MystiCons/Data-Analysis/wiki/Hadoop-configuration)
 
 ### Links: 
 * [WIMMA Lab](https://wimmalab.github.io/)
