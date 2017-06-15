@@ -14,7 +14,7 @@ The content will mostly consist of:
 
 * Spark demo:
   * [Documentation](https://github.com/MystiCons/Data-Analysis/wiki/Spark-demo)
-* Hadoop documentation:
+* Hadoop cluster documentation:
   * [Hadoop configuration](https://github.com/MystiCons/Data-Analysis/wiki/Hadoop-configuration)
 
 ### Links: 
